@@ -1,5 +1,5 @@
 # Base image.
-FROM debian:10
+FROM debian:11
 
 # Install dependencies.
 RUN apt update && apt install -y \
