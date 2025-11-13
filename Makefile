@@ -17,21 +17,9 @@ libusbrelay.so: libusbrelay.c libusbrelay.h
 usbrelay: usbrelay.c libusbrelay.h libusbrelay.so
 	$(CC) $(CPPFLAGS) $(CFLAGS)  $< -l:libusbrelay.so.$(USBLIBVER) -L./ $(LDFLAGS) -o $@ $(LDLIBS)
 
-python:
-	$(MAKE) -C usbrelay_py
-
-# Commands to generate version number in various situations
-# - Release tarballs have version.mk
-REL_VERSION = $(if $(wildcard version.mk),$(shell cat version.mk))
-# - Use version reported by git
-GIT_VERSION = $(if $(wildcard .git/HEAD .git/index),$(shell git describe --tags --match '[0-9].[0-9]*' --abbrev=10 --dirty))
-# - Fall back to version derived from directory name
 DIR_VERSION = $(shell echo $(notdir $(CURDIR)) | sed -nEe 's/usbrelay-([0-9].*)/\1/p')
-
 # Use first version, which is not empty
 VERSION=$(or $(REL_VERSION),$(GIT_VERSION),$(DIR_VERSION),unknown)
-
-# If .git/HEAD and/or .git/index exist, we generate git version with
 # the command above and regenerate it whenever any of these files
 # changes. If these files don't exist, we use ??? as the version.
 gitversion.h: $(wildcard .git/HEAD .git/index)

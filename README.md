@@ -1,3 +1,11 @@
+FOR TESTING - CONTAINER BUILD - EXECUTE:
+
+```
+./build.sh
+docker run -v "$PWD":/build -v /sys/:/sys/ -w /build --privileged usbrelay:v2 /bin/bash -c 'LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/build/ /build/usbrelay'
+```
+
+
 # USB Relay Driver For Linux
 
 
